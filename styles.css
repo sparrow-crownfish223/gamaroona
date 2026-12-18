@@ -35,7 +35,7 @@
   --line-strong: rgba(244, 244, 245, .18);
 
   /* Type */
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
   --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Motion */
@@ -230,7 +230,7 @@ body::after {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: .05;
+  opacity: .13;
   mix-blend-mode: overlay;
   background-image: url("noise-overlay.png");
   background-size: 128px 128px;
@@ -291,20 +291,54 @@ footer,
 
 .logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: .3em;
+  align-items: center;
+  gap: .55em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  display: block;
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.logo-text {
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 2.4vw, 1.5rem);
   font-weight: 600;
   letter-spacing: .01em;
   line-height: 1;
-  white-space: nowrap;
 }
 
-.logo span {
+.logo-text span {
   color: var(--gold);
   font-style: italic;
   font-weight: 500;
+}
+
+.footer .logo-mark {
+  height: 34px;
+}
+
+.footer .logo-text {
+  font-size: 1.25rem;
+}
+
+/* On very narrow screens the wordmark yields to the emblem so the
+   nav switch + hamburger always fit without overflow (down to 320px). */
+@media (max-width: 460px) {
+  .logo-text {
+    display: none;
+  }
+  .logo-mark {
+    height: 38px;
+  }
+  .footer .logo-text {
+    display: inline;
+  }
 }
 
 .nav-links {
@@ -386,6 +420,11 @@ footer,
   display: none;
 }
 
+/* Must out-specify `.btn` (defined later in this file), which sets flex */
+a.nav-cta {
+  display: none;
+}
+
 /* Hamburger */
 .nav-toggle {
   display: inline-flex;
@@ -458,7 +497,7 @@ footer,
   .nav-links {
     display: flex;
   }
-  .nav-cta {
+  a.nav-cta {
     display: inline-flex;
   }
   .nav-toggle {
@@ -466,6 +505,37 @@ footer,
   }
   .mobile-menu {
     display: none;
+  }
+}
+
+/* 900–1100px: tighten nav metrics so logo + 5 links + switch + CTA fit. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .nav-inner {
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 15px;
+  }
+  .nav-links a {
+    font-size: .78rem;
+    letter-spacing: 0;
+  }
+  .nav-right {
+    gap: 8px;
+  }
+  .nav-switch a {
+    padding: 5px 10px;
+    font-size: .68rem;
+  }
+  a.nav-cta {
+    padding: 8px 13px;
+    font-size: .72rem;
+  }
+  .logo-mark {
+    height: 34px;
+  }
+  .logo-text {
+    font-size: 1.12rem;
   }
 }
 
@@ -596,10 +666,18 @@ footer,
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--nav-h) + 24px) 0 56px;
+  padding: calc(var(--nav-h) + 20px) 0 44px;
   text-align: center;
   overflow: hidden;
   isolation: isolate;
+}
+
+/* Exactly one viewport tall on desktop — content always fits there */
+@media (min-width: 900px) and (min-height: 700px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+  }
 }
 
 /* Warm gold radial glow behind the hero text */
@@ -640,7 +718,6 @@ footer,
 }
 
 .hero-inner {
-  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -718,8 +795,8 @@ footer,
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px 28px;
-  margin-top: auto;
-  padding-top: clamp(2.5rem, 6vh, 3.5rem);
+  margin-top: 0;
+  padding-top: clamp(2rem, 5vh, 3rem);
   font-size: .72rem;
   font-weight: 500;
   letter-spacing: .16em;
@@ -873,6 +950,34 @@ footer,
 
 .hero--page .hero-sub {
   max-width: 620px;
+}
+
+/* Narrow phones: tighten the hero so the stack of content stays comfortable */
+@media (max-width: 400px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 36px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 12vw, 2.7rem);
+  }
+  .hero-sub {
+    font-size: .95rem;
+  }
+  .badge {
+    font-size: .62rem;
+    letter-spacing: .13em;
+    padding: 8px 13px;
+  }
+  .audience-cta {
+    padding: 22px 20px;
+  }
+  .audience-cta .title {
+    font-size: 1.95rem;
+  }
+  .audience-cta .desc {
+    font-size: .9rem;
+  }
 }
 
 
@@ -1297,6 +1402,10 @@ footer,
   background: #101612;
   transform-origin: 50% 0%;
   box-shadow: 0 -18px 60px rgba(0, 0, 0, .55), 0 1px 0 rgba(244, 244, 245, .06) inset;
+}
+
+/* JS only writes transform during scroll — composite-only, no repaint. */
+.stack-card.is-stacking {
   will-change: transform;
 }
 
@@ -1313,13 +1422,12 @@ footer,
   object-fit: cover;
   filter: saturate(.82) brightness(.72) contrast(1.04);
   transform: scale(1.06);
-  transition: transform 1.6s var(--ease-out), filter .8s var(--ease-out);
+  transition: transform 1.8s var(--ease-out);
   will-change: transform;
 }
 
 .stack-card:hover img {
   transform: scale(1.1);
-  filter: saturate(.95) brightness(.82);
 }
 
 /* Dark gradient scrim so the type stays legible across any image */
@@ -1486,9 +1594,9 @@ footer,
 
 .manifesto .mf-text {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 4.4vw, 3.5rem);
+  font-size: clamp(1.5rem, 3.8vw, 3rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -.015em;
   color: var(--text);
   text-wrap: balance;
@@ -1626,6 +1734,16 @@ footer,
 
 .form-stage {
   position: relative;
+  display: grid;
+}
+
+/* The form and the success panel share one grid cell, so the stage keeps the
+   form's height while they cross-fade and the success message sits centred
+   in the exact space the form occupied. */
+.form-panel,
+.form-success {
+  grid-area: 1 / 1;
+  min-width: 0;
 }
 
 .form-panel {
@@ -1633,8 +1751,6 @@ footer,
 }
 
 .form-panel.is-hidden {
-  position: absolute;
-  inset: 0;
   opacity: 0;
   transform: translateY(-10px);
   visibility: hidden;
@@ -1832,8 +1948,6 @@ footer,
 
 /* Custom success state */
 .form-success {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2025,7 +2139,7 @@ footer,
 .reveal {
   opacity: 0;
   transform: translateY(26px);
-  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
 }
 
 .reveal.is-visible {

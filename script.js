@@ -38,6 +38,41 @@
     if (e.persisted) scrollToTop();
   });
 
+  // Smooth fade-out when leaving the page via an internal link. The fade-in
+  // itself is the CSS `pageEnter` animation on <main>; this is its mirror.
+  // With reduced motion, navigation is instant.
+  var mainEl = document.querySelector('main');
+  var leaving = false;
+
+  var isInternalPageLink = function (link) {
+    var href = link.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || link.target === '_blank' || link.hasAttribute('download')) return false;
+    if (/^(mailto:|tel:|javascript:)/i.test(href)) return false;
+    return true;
+  };
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (!link || !isInternalPageLink(link) || prefersReduced() || leaving) return;
+
+    e.preventDefault();
+    leaving = true;
+    var dest = link.href;
+
+    if (mainEl && mainEl.animate) {
+      var anim = mainEl.animate(
+        [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-10px)' }],
+        { duration: 280, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }
+      );
+      anim.onfinish = function () { window.location.href = dest; };
+      // Safety net in case the animation never fires onfinish.
+      setTimeout(function () { window.location.href = dest; }, 400);
+    } else {
+      window.location.href = dest;
+    }
+  });
+
   /* ----------------------------------------------------------------------
      02. NAVIGATION
      ---------------------------------------------------------------------- */
@@ -82,6 +117,21 @@
     });
   }
 
+  // In-page anchors: smooth scroll with the fixed-nav offset (scroll-padding-top).
+  // Works on every page, not just when the mobile drawer exists.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var id = link.getAttribute('href');
+    if (!id || id === '#') return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    closeMenu();
+    target.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', id);
+  });
+
   /* ----------------------------------------------------------------------
      03. SCROLL REVEALS
      ---------------------------------------------------------------------- */
@@ -105,56 +155,94 @@
 
   /* ----------------------------------------------------------------------
      04. STACKING NICHE CARDS
-     Sticky positioning (CSS) does the physical stacking. Here we feed each
-     card its stack index and, on scroll, gently scale the card being covered
-     so the deck reads as depth rather than a hard cut.
+     Sticky positioning (CSS) does the physical stacking — each card rides up
+     and locks under the nav, and unstacks in reverse on scroll up. Here we
+     add a subtle depth scale to the card being covered. Layout positions are
+     cached on load/resize so scroll handling is read-free and writes only
+     `transform` (GPU-composited) — no per-frame layout or filter repaints.
      ---------------------------------------------------------------------- */
   var stack = document.querySelector('.stack');
 
   if (stack) {
     var cards = Array.prototype.slice.call(stack.querySelectorAll('.stack-card'));
+    var stackTicking = false;
+    var docTops = [];
+    var lastScale = [];
 
     cards.forEach(function (card, i) {
       card.style.setProperty('--i', i);
       card.style.setProperty('--count', cards.length);
+      lastScale[i] = 1;
     });
 
+    var measureStack = function () {
+      // offsetTop chain is layout-only and measured once per resize.
+      docTops = cards.map(function (card) {
+        var top = 0;
+        var el = card;
+        while (el) {
+          top += el.offsetTop;
+          el = el.offsetParent;
+        }
+        return top;
+      });
+    };
+
+    var updateStack = function () {
+      stackTicking = false;
+      if (prefersReduced()) return;
+
+      var vh = window.innerHeight;
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      var span = vh * 0.6;
+
+      for (var i = 0; i < cards.length - 1; i++) {
+        // How far the next card has travelled up toward its sticky slot.
+        var nextViewportTop = docTops[i + 1] - scrollY;
+        var progress = 1 - nextViewportTop / span;
+        if (progress < 0) progress = 0;
+        else if (progress > 1) progress = 1;
+
+        var scale = 1 - progress * 0.055;
+        if (Math.abs(scale - lastScale[i]) > 0.0008) {
+          lastScale[i] = scale;
+          cards[i].style.transform = 'scale(' + scale.toFixed(4) + ')';
+        }
+      }
+    };
+
+    var requestStackUpdate = function () {
+      if (stackTicking) return;
+      stackTicking = true;
+      requestAnimationFrame(updateStack);
+    };
+
     if (!prefersReduced()) {
-      var stackTicking = false;
-
-      var updateStack = function () {
-        stackTicking = false;
-        var vh = window.innerHeight;
-
-        cards.forEach(function (card, i) {
-          var next = cards[i + 1];
-          if (!next) {
-            card.style.transform = '';
-            return;
-          }
-
-          // How far the NEXT card has travelled up over this one (0 → 1).
-          // 0 = next card still a viewport away; 1 = next card fully covering.
-          var nextTop = next.getBoundingClientRect().top;
-          var cardTop = card.getBoundingClientRect().top;
-          var progress = Math.min(1, Math.max(0, 1 - (nextTop - cardTop) / (vh * 0.6)));
-
-          var scale = 1 - progress * 0.06;
-          var dim = 1 - progress * 0.25;
-          card.style.transform = 'scale(' + scale.toFixed(4) + ')';
-          card.style.filter = 'brightness(' + dim.toFixed(3) + ')';
-        });
-      };
-
-      var requestStackUpdate = function () {
-        if (stackTicking) return;
-        stackTicking = true;
-        requestAnimationFrame(updateStack);
-      };
-
-      window.addEventListener('scroll', requestStackUpdate, { passive: true });
-      window.addEventListener('resize', requestStackUpdate);
+      measureStack();
       updateStack();
+      // Promote cards to their own layer only while the deck is near the viewport.
+      if ('IntersectionObserver' in window) {
+        var stackObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            cards.forEach(function (card) {
+              card.classList.toggle('is-stacking', entry.isIntersecting);
+            });
+          });
+        }, { rootMargin: '25% 0px 25% 0px' });
+        stackObserver.observe(stack);
+      } else {
+        cards.forEach(function (card) { card.classList.add('is-stacking'); });
+      }
+      window.addEventListener('scroll', requestStackUpdate, { passive: true });
+      window.addEventListener('resize', function () {
+        measureStack();
+        requestStackUpdate();
+      });
+      // Re-measure once fonts/images settle, since card heights can shift.
+      window.addEventListener('load', function () {
+        measureStack();
+        requestStackUpdate();
+      });
     }
   }
 
