@@ -1,0 +1,10 @@
+{
+    "CodeGPT.apiKey": "CodeGPT Plus Beta",
+    "mcp": {
+        "motion": {
+            "type": "remote",
+            "url": "https://mcp.motion.dev",
+            "enabled": true
+        }
+    }
+}
