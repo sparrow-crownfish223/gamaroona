@@ -29,7 +29,7 @@ const SCREENSHOT_WIDTHS = [320, 375, 768, 1200];
 const HEIGHTS = { 320: 720, 375: 812, 768: 1024, 1024: 768, 1200: 800, 1440: 900 };
 
 // Capture the sticky "stacking cards" animation on ONE page only
-const STACKING_PAGE = 'index.html';
+const STACKING_PAGE = 'brands.html';
 const STACKING_WIDTHS = [375, 1200];
 const STACKING_SHOTS = 3;
 /* ========================================== */
@@ -199,7 +199,7 @@ function flag(m) {
         });
 
         const top = await page.evaluate(() => {
-          const c = document.querySelector('.stacking-container');
+          const c = document.querySelector('.stack');
           return c ? c.getBoundingClientRect().top + window.scrollY : 0;
         });
         for (let i = 0; i < STACKING_SHOTS; i++) {
@@ -240,7 +240,7 @@ function flag(m) {
   }
   md += '## Screenshots available (upload a FEW as secondary visual check)\n';
   md += 'Hero + full-page for: ' + SCREENSHOT_WIDTHS.join(', ') + 'px on all 3 pages.\n';
-  md += 'Stacking animation sequence (index.html): ' + STACKING_WIDTHS.map(w => `${w}px ×${STACKING_SHOTS}`).join(', ') + '.\n';
+  md += `Stacking animation sequence (${STACKING_PAGE}): ` + STACKING_WIDTHS.map(w => `${w}px ×${STACKING_SHOTS}`).join(', ') + '.\n';
 
   fs.writeFileSync(path.join(__dirname, 'audit-report.md'), md);
   console.log('\n✓ Done. Wrote audit-report.md, audit-report.json, and screenshots in /audit-screenshots');
