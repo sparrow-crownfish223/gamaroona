@@ -37,18 +37,18 @@ const STACKING_SHOTS = 3;
 const OUT_DIR = path.join(__dirname, 'audit-screenshots');
 if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// Build a readable CSS-ish selector for an element
-function sel(el) {
-  if (el.id) return '#' + el.id;
-  let s = el.tagName.toLowerCase();
-  const cls = (typeof el.className === 'string' ? el.className : '')
-    .trim().split(/\s+/).filter(Boolean).slice(0, 3);
-  if (cls.length) s += '.' + cls.join('.');
-  return s;
-}
-
 // Everything we can MEASURE inside the live page
 function measure(vw, vh) {
+  // Helper moved INSIDE so it works in the browser context
+  function sel(el) {
+    if (el.id) return '#' + el.id;
+    let s = el.tagName.toLowerCase();
+    const cls = (typeof el.className === 'string' ? el.className : '')
+      .trim().split(/\s+/).filter(Boolean).slice(0, 3);
+    if (cls.length) s += '.' + cls.join('.');
+    return s;
+  }
+
   const doc = document.documentElement;
   const body = document.body;
   const scrollW = Math.max(doc.scrollWidth, body.scrollWidth);
