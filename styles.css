@@ -2254,7 +2254,54 @@ footer,
     --nav-h: 72px;
   }
 
+  .container {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .section {
     padding-block: 3.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section > .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 7.2vw, 5.6rem);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5.4vw, 4rem);
+  }
+
+  .card h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  }
+
+  .btn-lg {
+    padding: .75rem 1.5rem;
+    font-size: .9rem;
+  }
+
+  .form-actions .btn.btn-primary.btn-lg {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: auto;
+  }
+
+  .logo {
+    font-size: 1.25rem;
   }
 }
