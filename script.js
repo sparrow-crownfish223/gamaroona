@@ -311,10 +311,18 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Sending…';
+        submitBtn.classList.add('is-submitting');
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.innerHTML = '<span>Submitting...</span><span class="submit-spinner" aria-hidden="true"></span>';
       }
 
-      fetch(action, {
+      var spinnerTimer = setTimeout(function () {
+        if (!submitBtn) return;
+        var spinner = submitBtn.querySelector('.submit-spinner');
+        if (spinner) spinner.remove();
+      }, 2000);
+
+      var requestResult = fetch(action, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' }
@@ -330,7 +338,20 @@
           }
           return response;
         })
-        .then(function () {
+        .then(function (response) {
+          return { response: response };
+        }, function (error) {
+          return { error: error };
+        });
+
+      var minimumSubmitTime = new Promise(function (resolve) {
+        setTimeout(resolve, 2000);
+      });
+
+      Promise.all([requestResult, minimumSubmitTime])
+        .then(function (results) {
+          if (results[0].error) throw results[0].error;
+
           // Fade the form out, then bring the success panel in its place.
           if (panel) panel.classList.add('is-hidden');
           if (success) {
@@ -350,8 +371,11 @@
           showError(err.message || 'Network error. Please check your connection and try again.');
         })
         .finally(function () {
+          clearTimeout(spinnerTimer);
           if (submitBtn) {
             submitBtn.disabled = false;
+            submitBtn.classList.remove('is-submitting');
+            submitBtn.removeAttribute('aria-busy');
             submitBtn.innerHTML = submitLabel;
           }
         });
