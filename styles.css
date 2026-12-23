@@ -2305,3 +2305,45 @@ footer,
     font-size: 1.25rem;
   }
 }
+
+/* ---- Additional breathing room on tablet and mobile ---- */
+@media (max-width: 1024px) {
+  .stack-card {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .section {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .btn,
+  button[type="submit"] {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

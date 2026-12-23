@@ -17,7 +17,7 @@
         "height": 72
       }
     ],
-    "heroH": 833,
+    "heroH": 773,
     "longWords": [],
     "page": "index.html"
   },
@@ -130,6 +130,390 @@
     "heroH": 900,
     "longWords": [],
     "page": "index.html"
+  },
+  {
+    "vw": [
+      320,
+      720
+    ],
+    "scrollW": 320,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 72
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 1325,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 1836,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 2348,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 2859,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 3370,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 3881,
+        "height": 490
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 4392,
+        "height": 490
+      }
+    ],
+    "heroH": 829,
+    "longWords": [],
+    "page": "brands.html"
+  },
+  {
+    "vw": [
+      375,
+      812
+    ],
+    "scrollW": 375,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 72
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 82,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 87,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 92,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 97,
+        "height": 498
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 110,
+        "height": 520
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 654,
+        "height": 520
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 1199,
+        "height": 520
+      }
+    ],
+    "heroH": 812,
+    "longWords": [],
+    "page": "brands.html"
+  },
+  {
+    "vw": [
+      768,
+      1024
+    ],
+    "scrollW": 768,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 100
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 2585,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 3255,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 3925,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 4595,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 5265,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 5935,
+        "height": 640
+      },
+      {
+        "selector": "article.stack-card",
+        "position": "sticky",
+        "top": 6605,
+        "height": 640
+      }
+    ],
+    "heroH": 1024,
+    "longWords": [],
+    "page": "brands.html"
+  },
+  {
+    "vw": [
+      1024,
+      768
+    ],
+    "scrollW": 1024,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 100
+      },
+      {
+        "selector": "div.sticky-head.reveal.is-visible",
+        "position": "sticky",
+        "top": -4974,
+        "height": 322
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 118,
+        "height": 523
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 126,
+        "height": 523
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 134,
+        "height": 523
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 142,
+        "height": 523
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 150,
+        "height": 523
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 158,
+        "height": 542
+      }
+    ],
+    "heroH": 768,
+    "longWords": [],
+    "page": "brands.html"
+  },
+  {
+    "vw": [
+      1200,
+      800
+    ],
+    "scrollW": 1200,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 100
+      },
+      {
+        "selector": "div.sticky-head.reveal.is-visible",
+        "position": "sticky",
+        "top": -1978,
+        "height": 354
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 118,
+        "height": 576
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 625,
+        "height": 576
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 1225,
+        "height": 576
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 1825,
+        "height": 576
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 2425,
+        "height": 576
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 3025,
+        "height": 576
+      }
+    ],
+    "heroH": 805,
+    "longWords": [],
+    "page": "brands.html"
+  },
+  {
+    "vw": [
+      1440,
+      900
+    ],
+    "scrollW": 1440,
+    "overflowX": false,
+    "offenders": [],
+    "clipped": [],
+    "brokenImgs": [],
+    "fixedEls": [
+      {
+        "selector": "header.nav.scrolled",
+        "position": "fixed",
+        "top": 0,
+        "height": 100
+      },
+      {
+        "selector": "div.sticky-head.reveal.is-visible",
+        "position": "sticky",
+        "top": -7135,
+        "height": 330
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 118,
+        "height": 605
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 126,
+        "height": 605
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 134,
+        "height": 605
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 142,
+        "height": 605
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 150,
+        "height": 605
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 158,
+        "height": 605
+      }
+    ],
+    "heroH": 900,
+    "longWords": [],
+    "page": "brands.html"
   },
   {
     "vw": [
@@ -152,430 +536,46 @@
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
         "top": 82,
-        "height": 463
+        "height": 479
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 87,
-        "height": 463
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 92,
-        "height": 486
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 382,
+        "top": 269,
         "height": 490
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 893,
+        "top": 780,
         "height": 490
       },
       {
         "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1404,
-        "height": 490
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1915,
-        "height": 490
-      }
-    ],
-    "heroH": 889,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      375,
-      812
-    ],
-    "scrollW": 375,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 72
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 313,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 858,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1402,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1946,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2491,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3035,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3579,
-        "height": 520
-      }
-    ],
-    "heroH": 812,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      768,
-      1024
-    ],
-    "scrollW": 768,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 100
-      },
-      {
-        "selector": "article.stack-card",
         "position": "sticky",
         "top": 1292,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 1962,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 2632,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3302,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3972,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 4642,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 5312,
-        "height": 640
-      }
-    ],
-    "heroH": 1024,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      1024,
-      768
-    ],
-    "scrollW": 1024,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 100
-      },
-      {
-        "selector": "div.sticky-head.reveal.is-visible",
-        "position": "sticky",
-        "top": -1666,
-        "height": 322
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 151,
-        "height": 553
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 727,
-        "height": 553
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1303,
-        "height": 553
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1879,
-        "height": 553
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2455,
-        "height": 553
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3031,
-        "height": 553
-      }
-    ],
-    "heroH": 768,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      1200,
-      800
-    ],
-    "scrollW": 1200,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 100
-      },
-      {
-        "selector": "div.sticky-head.reveal.is-visible",
-        "position": "sticky",
-        "top": -1069,
-        "height": 354
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 934,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1534,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2134,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2734,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3334,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3934,
-        "height": 576
-      }
-    ],
-    "heroH": 805,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      1440,
-      900
-    ],
-    "scrollW": 1440,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 100
-      },
-      {
-        "selector": "div.sticky-head.reveal.is-visible",
-        "position": "sticky",
-        "top": -2714,
-        "height": 330
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 118,
-        "height": 605
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 126,
-        "height": 636
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 477,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1144,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1811,
-        "height": 640
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2478,
-        "height": 640
-      }
-    ],
-    "heroH": 900,
-    "longWords": [],
-    "page": "brands.html"
-  },
-  {
-    "vw": [
-      320,
-      720
-    ],
-    "scrollW": 320,
-    "overflowX": false,
-    "offenders": [],
-    "clipped": [],
-    "brokenImgs": [],
-    "fixedEls": [
-      {
-        "selector": "header.nav.scrolled",
-        "position": "fixed",
-        "top": 0,
-        "height": 72
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 982,
         "height": 490
       },
       {
-        "selector": "article.stack-card",
+        "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1493,
+        "top": 1803,
         "height": 490
       },
       {
-        "selector": "article.stack-card",
+        "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 2004,
+        "top": 2314,
         "height": 490
       },
       {
-        "selector": "article.stack-card",
+        "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 2516,
-        "height": 490
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3027,
-        "height": 490
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3538,
-        "height": 490
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 4049,
+        "top": 2825,
         "height": 490
       }
     ],
-    "heroH": 782,
+    "heroH": 730,
     "longWords": [],
     "page": "creators.html"
   },
@@ -597,45 +597,45 @@
         "height": 72
       },
       {
-        "selector": "article.stack-card",
+        "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1167,
+        "top": 82,
+        "height": 492
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 87,
+        "height": 492
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 92,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 97,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 102,
+        "height": 491
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 107,
         "height": 520
       },
       {
-        "selector": "article.stack-card",
+        "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1711,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 2256,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 2800,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3344,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 3889,
-        "height": 520
-      },
-      {
-        "selector": "article.stack-card",
-        "position": "sticky",
-        "top": 4433,
+        "top": 522,
         "height": 520
       }
     ],
@@ -682,25 +682,25 @@
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
         "top": 142,
-        "height": 613
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
         "top": 150,
-        "height": 640
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 811,
-        "height": 640
+        "top": 158,
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1481,
-        "height": 640
+        "top": 166,
+        "height": 636
       }
     ],
     "heroH": 1024,
@@ -727,44 +727,44 @@
       {
         "selector": "div.sticky-head.reveal.is-visible",
         "position": "sticky",
-        "top": -3018,
+        "top": -7538,
         "height": 322
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 118,
+        "top": -612,
         "height": 523
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 126,
+        "top": -612,
         "height": 523
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 134,
-        "height": 553
+        "top": -612,
+        "height": 523
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 475,
-        "height": 553
+        "top": -612,
+        "height": 523
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1051,
-        "height": 553
+        "top": -612,
+        "height": 523
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1627,
-        "height": 553
+        "top": -612,
+        "height": 523
       }
     ],
     "heroH": 768,
@@ -791,43 +791,43 @@
       {
         "selector": "div.sticky-head.reveal.is-visible",
         "position": "sticky",
-        "top": -1444,
+        "top": -4145,
         "height": 354
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 507,
+        "top": 118,
+        "height": 544
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 126,
+        "height": 544
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 134,
+        "height": 544
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 142,
+        "height": 558
+      },
+      {
+        "selector": "article.stack-card.is-stacking",
+        "position": "sticky",
+        "top": 206,
         "height": 576
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1107,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 1707,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2307,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 2907,
-        "height": 576
-      },
-      {
-        "selector": "article.stack-card.is-stacking",
-        "position": "sticky",
-        "top": 3507,
+        "top": 806,
         "height": 576
       }
     ],
@@ -855,7 +855,7 @@
       {
         "selector": "div.sticky-head.reveal.is-visible",
         "position": "sticky",
-        "top": -2560,
+        "top": -4899,
         "height": 263
       },
       {
@@ -868,30 +868,30 @@
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
         "top": 126,
-        "height": 640
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 536,
-        "height": 640
+        "top": 134,
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1203,
-        "height": 640
+        "top": 142,
+        "height": 605
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 1870,
-        "height": 640
+        "top": 150,
+        "height": 618
       },
       {
         "selector": "article.stack-card.is-stacking",
         "position": "sticky",
-        "top": 2537,
+        "top": 198,
         "height": 640
       }
     ],
